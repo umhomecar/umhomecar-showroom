@@ -341,6 +341,7 @@
   }
 
   function ensureAllFiltersUi() {
+    if (document.querySelector('.header-search #q')) return null;
     let shell = document.getElementById('umAllFilterShell');
     if (shell) return shell;
 
