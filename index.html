@@ -928,6 +928,11 @@ body{
 @media(max-width:1180px){.google-review-strip{margin-left:18px;margin-right:18px}}
 @media(max-width:680px){.brand-showcase{margin-top:12px;padding:0 12px}.brand-tiles{grid-template-columns:repeat(4,minmax(0,1fr));padding:6px;gap:5px}.brand-tile{min-height:62px;font-size:.68rem;padding:4px}.brand-tile img,.brand-tile .brand-symbol{width:48px;height:32px}.brand-heading p{font-size:.75rem}.brand-shortcuts button{font-size:.75rem;padding:6px 8px}.google-review-strip{margin:10px 12px;padding:10px;gap:6px}.google-review-copy{gap:6px;font-size:.8rem}.google-review-copy small{font-size:.65rem}.google-review-strip a{font-size:.7rem;padding:7px}.google-g{width:30px;height:30px;font-size:23px}.inventory-heading{padding:0 12px}}
 </style>
+<style>
+.brand-heading .brand-shortcuts{margin:0 0 8px;flex-wrap:wrap;align-self:flex-end;flex:none}
+#brandReset .all-cars-logo{width:100%;max-width:130px;height:64px;object-fit:contain}
+@media(max-width:680px){.brand-heading{flex-wrap:wrap;gap:4px}.brand-heading .brand-shortcuts{margin:0 0 6px auto;flex:none}#brandReset .all-cars-logo{height:46px;max-width:100%}}
+</style>
 </head>
 <body>
 <header class="hd">
@@ -963,7 +968,7 @@ body{
   </section>
 
   <section class="brand-showcase" aria-label="เลือกดูตามยี่ห้อรถ">
-<div class="brand-heading"><div><h1>เลือกดูตามยี่ห้อรถ</h1><p>มีรถหลากหลายรุ่น หลากหลายยี่ห้อ ให้คุณเลือก</p></div></div>
+<div class="brand-heading"><div><h1>เลือกดูตามยี่ห้อรถ</h1><p>มีรถหลากหลายรุ่น หลากหลายยี่ห้อ ให้คุณเลือก</p></div><div class="brand-shortcuts"><button type="button" id="brandGuide">ช่วยเลือกรถให้คุณ</button><button type="button" id="brandLead">ให้เซลส์ติดต่อกลับ</button></div></div>
 <div class="brand-tiles"><button type="button" class="brand-tile" data-make="Toyota" aria-pressed="false"><img src="https://cdn.jsdelivr.net/gh/vehiclespecs/brand-logos@main/toyota-logo.svg" alt="" width="72" height="48" onerror="this.hidden=true"><span>Toyota</span></button>
 <button type="button" class="brand-tile" data-make="Honda" aria-pressed="false"><img src="https://cdn.jsdelivr.net/gh/vehiclespecs/brand-logos@main/honda-logo.png" alt="" width="72" height="48" onerror="this.hidden=true"><span>Honda</span></button>
 <button type="button" class="brand-tile" data-make="Nissan" aria-pressed="false"><img src="https://cdn.jsdelivr.net/gh/vehiclespecs/brand-logos@main/nissan-logo.svg" alt="" width="72" height="48" onerror="this.hidden=true"><span>Nissan</span></button>
@@ -974,9 +979,10 @@ body{
 <button type="button" class="brand-tile" data-make="MG" aria-pressed="false"><svg class="brand-symbol" viewBox="0 0 100 100" aria-hidden="true"><path d="M32 5 Q50 2 68 5 L95 32 Q99 50 95 68 L68 95 Q50 98 32 95 L5 68 Q1 50 5 32 Z" fill="none" stroke="#ff0000" stroke-width="8" stroke-linejoin="round"/><path fill="#ff0000" d="M14 64V35L20 28 28 43 40 13H49V87H39V34L28 64 21 48V74ZM53 13H64L87 35V43H79V37L63 23V77L79 62V58H75V50H87V67L64 87H53Z"/></svg><span>MG</span></button>
 <button type="button" class="brand-tile" data-make="Ford" aria-pressed="false"><img src="https://cdn.jsdelivr.net/gh/vehiclespecs/brand-logos@main/ford-logo.png" alt="" width="72" height="48" onerror="this.hidden=true"><span>Ford</span></button>
 <button type="button" class="brand-tile" data-make="Hyundai" aria-pressed="false"><img src="https://cdn.jsdelivr.net/gh/vehiclespecs/brand-logos@main/hyundai-logo.svg" alt="" width="72" height="48" onerror="this.hidden=true"><span>Hyundai</span></button>
-<button type="button" class="brand-tile" id="brandReset" aria-pressed="true"><svg class="brand-symbol all-cars-symbol" viewBox="0 0 76 48" fill="none" aria-hidden="true"><g stroke="#287ee4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="33" height="20" rx="5"/><rect x="41" y="2" width="33" height="20" rx="5"/><rect x="2" y="26" width="33" height="20" rx="5"/><rect x="41" y="26" width="33" height="20" rx="5"/><path id="allCarShape" d="M8 16v-4l3-1 3-5h9l3 5 3 1v4H8zm3 0v2m15-2v2M12 11h13"/><use href="#allCarShape" x="39"/><use href="#allCarShape" y="24"/><use href="#allCarShape" x="39" y="24"/></g></svg><span>ดูรถทั้งหมด</span></button>
-<button type="button" class="brand-tile" data-make="BMW" aria-pressed="false"><img src="https://cdn.jsdelivr.net/gh/vehiclespecs/brand-logos@main/bmw-logo.svg" alt="" width="72" height="48" onerror="this.hidden=true"><span>BMW</span></button></div>
-<div class="brand-shortcuts"><button type="button" id="brandGuide">ช่วยเลือกรถให้คุณ</button><button type="button" id="brandLead">ให้เซลส์ติดต่อกลับ</button></div>
+
+<button type="button" class="brand-tile" data-make="BMW" aria-pressed="false"><img src="https://cdn.jsdelivr.net/gh/vehiclespecs/brand-logos@main/bmw-logo.svg" alt="" width="72" height="48" onerror="this.hidden=true"><span>BMW</span></button>
+<button type="button" class="brand-tile" id="brandReset" aria-label="ดูรถทั้งหมด" aria-pressed="true"><img class="all-cars-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAA7BAMAAABChlMjAAAAGFBMVEUAAAAEBASz0egDAwOz0+cDBAOz0ej9AAAvx4TxAAAACHRSTlMC9Z5cH6FH5aaTqvAAAAMZSURBVHjapZdPb9NIGMZ/9ozLpaoyoFxoVawS9YTQIIsbUKuKuAGpKq6oyifYj9KPsPcIkQN7Q1mzC6eqwkBP21VwRTlFq6C97Wbi7MFO0nhjuzXvJePX8/h5/88EfkAs4PFGcGWcvBmABSsbzQqsbx79DMgtv4rJCWz3oJrDKw1gu2q4tpEr/1YFb9y0jVsV/M5lt3KWpSsL3noAHOejZa7VVq0PgLoVLt9gyGeuNRPw5m95xPlgx+4ki2NFHrOdB77zcLpyW1dmjj5MVydfrsos5l8dOZdmvu/C6JdV9wLdg/NocN+F02zYs8xOBLw3RBdaLfrTeBFwljWb9qLmngYcsacW5LkDYGUi18gyn4dA/KS7qD3VAHZQ6LNgBDDuZnL79S+AsSPGBT7fXUtctSZ/X/B5dxinTbhWKwCf8FYpper441ezot95iesppZSKMp2wCI6nPwF8mrrWhRkmLGiMeGszCYq1H9nRAEBc94iDrcT+/nqYHzB9fLwXgA29mWmmP7ffehYWtOR+xDA9CuCGCySmjIfgCG9zUlSePfo6RCS+x30g4f0MmB79nZJhcKbge1Zpr6WVusC8GO1wpv9f+y3vq8yzD9CFnXmF3oukbAKYoBi83knKNCOjTjITi8CTdFKOm3Qu1F1r1F14PZN27uitlw39Ru4AZGLK0AVzmy0GJeB85j13/APMvdKjzl52unkAr28NEXphzuhisFD9Ont9pa366jd4eqatG0Jp1UJpa+2sVTj0Y5o4QZMIg9Gc8xXu2kl2a9J/T0Ftg+wMDB1XIIfcfn703SaO7HQ4Dl6bQrOlUS0bHUKMP36jpQFpdLozLvZ55PN23ly+a0AOcC+ZqlfO6vx70RckMf6vViAukSpr/w4wDWro1Eap/ilH1HUJcw97xO8ABBNpcD8m2wKJG5UddJ4HQgstNAI8EBqBwNPgpfejWVflt2S5NOyo+iWuoKvKxUj8Jdf8az9lFP8cLkuU/e5SF9fDZcQ+Ula1ug20/YrxktPrfgU5OABoNypwy90GWCBfBFWs/iM9iSv9rwL+AzvD2RK+qxYzAAAAAElFTkSuQmCC" alt="ดูรถทั้งหมด" width="120" height="59"></button></div>
+
 </section>
 <section class="google-review-strip" aria-label="รีวิวจาก Google"><div class="google-review-copy"><span class="google-g" aria-hidden="true">G</span><div><strong>รีวิวจากลูกค้าบน Google · สาขา 4</strong><div class="google-review-rating"><b>5.0</b> <span aria-label="5 ดาว">★★★★★</span> <span>(244 รีวิว)</span></div><small>ข้อมูล ณ 4 ธ.ค. 2569</small></div></div><a id="googleReviewsLink" href="https://www.google.com/search?q=%E0%B8%AD%E0%B8%B1%E0%B8%A1%E0%B9%82%E0%B8%AE%E0%B8%A1%E0%B8%84%E0%B8%B2%E0%B8%A3%E0%B9%8C%20%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B24" target="_blank" rel="noopener noreferrer">ดูรีวิวบน Google ↗</a></section>
 <div class="tools" id="tools" hidden>
@@ -1032,7 +1038,7 @@ body{
     </div>
   </div>
   <section class="featured" id="featured" hidden></section>
-  <div class="inventory-heading"><h2 id="inventoryTitle">รถทั้งหมด</h2><span id="inventoryCount" aria-live="polite">กำลังโหลดรถ…</span></div><h2 class="sec-head sec-head-all" id="allHead" hidden>รถทั้งหมด</h2>
+  <div class="inventory-heading"><h2 id="inventoryTitle">รถทั้งหมด</h2></div><h2 class="sec-head sec-head-all" id="allHead" hidden>รถทั้งหมด</h2>
   <div class="grid" id="grid"></div>
   <div class="pager" id="pager"></div>
 </main>
