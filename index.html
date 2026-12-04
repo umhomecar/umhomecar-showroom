@@ -878,6 +878,32 @@ body{
 
 </style>
 <!-- UM Showroom mobile filter compact fix v5 -->
+<style>
+#tools{display:none!important}
+.hd .header-search{flex:1;min-width:100px;width:clamp(150px,24vw,340px)}
+.hd .header-search input{height:42px;padding:8px 12px 8px 36px;font-size:16px;border-radius:12px;box-shadow:none}
+.hd .header-search .ic{left:11px;font-size:14px;pointer-events:none}
+.hd-actions{align-items:center;min-width:0}
+.line-contact{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:51;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:calc(100vw - 32px)}
+.line-contact-trigger,.line-contact-send,.line-contact-direct{background:#06C755;color:#fff;border-radius:999px;padding:12px 18px;font-weight:700;box-shadow:0 5px 20px #06c75533}
+.line-contact-panel{width:310px;max-width:100%;background:#fff;border:1px solid #dce7e1;border-radius:18px;padding:16px;box-shadow:0 12px 38px #0f172a26}
+.line-contact-panel[hidden]{display:none!important}
+.line-contact-title{display:flex;align-items:center;justify-content:space-between;font-weight:700}
+.line-contact-title button{padding:6px 10px}
+.line-contact-panel p{font-size:14px;margin:8px 0;color:#475569}
+.line-contact-panel textarea{width:100%;resize:vertical;min-height:80px;max-height:130px;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font:inherit;font-size:16px}
+.line-contact-send,.line-contact-direct{width:100%;margin-top:8px;box-shadow:none}
+.line-contact-direct{background:#eaf9ef;color:#087a38}
+.cmp-bar.show{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+@media(max-width:680px){
+ .hd-in{flex-wrap:wrap;gap:7px}
+ .hd-actions{width:100%;display:flex!important;margin-left:0;gap:8px}
+ .hd .header-search{width:auto;min-width:0}
+ .hd-fav{flex:none}
+ .line-contact{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+ .cmp-bar.show{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+}
+</style>
 </head>
 <body>
 <header class="hd">
@@ -886,6 +912,7 @@ body{
     <img class="hd-logo" id="hdLogo" alt="โลโก้ร้าน">
     <div class="hd-name" id="hdName">—</div>
     <div class="hd-actions">
+      <div class="search header-search"><span class="ic" aria-hidden="true">🔍</span><input id="q" type="search" aria-label="ค้นหารถ" placeholder="ค้นหารถ…" autocomplete="off"></div>
       <button class="hd-btn hd-fav" id="headerFavBtn" aria-label="รถที่บันทึกไว้"><span class="fav-label">รถโปรด</span><span class="hd-fav-count" id="headerFavCount">0</span></button>
       <button class="hd-btn hd-line" data-line><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.64 2 10.1c0 4 3.55 7.34 8.35 7.97.32.07.77.21.88.49.1.25.07.64.03.9l-.14.86c-.04.25-.2 1 .87.54s5.79-3.41 7.9-5.84C21.3 13.5 22 11.88 22 10.1 22 5.64 17.52 2 12 2z"/></svg>LINE</button>
       <button class="hd-btn hd-call" data-call><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>โทร</button>
@@ -924,10 +951,7 @@ body{
         <span class="tools-compact-arrow" aria-hidden="true">⌃</span>
       </button>
       <div class="tools-body" id="toolsBody">
-      <div class="search">
-        <span class="ic">🔍</span>
-        <input id="q" type="search" placeholder="ค้นหา ยี่ห้อ / รุ่น / ปี / ราคา…" autocomplete="off">
-      </div>
+
       <div class="row">
         <div class="active-filter" id="activeFilter" hidden></div>
         <select class="sort" id="priceRange">
@@ -975,6 +999,17 @@ body{
   <button class="cta cta-line" data-line><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.64 2 10.1c0 4 3.55 7.34 8.35 7.97.32.07.77.21.88.49.1.25.07.64.03.9l-.14.86c-.04.25-.2 1 .87.54s5.79-3.41 7.9-5.84C21.3 13.5 22 11.88 22 10.1 22 5.64 17.52 2 12 2z"/></svg>แชท LINE</button>
   <button class="cta cta-call" data-call><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>โทรเลย</button>
 </div>
+<aside class="line-contact" aria-label="ติดต่ออัมโฮมคาร์">
+  <form class="line-contact-panel" id="lineContactPanel" hidden>
+    <div class="line-contact-title"><span>แชทกับอัมโฮมคาร์</span><button type="button" id="lineContactClose" aria-label="ปิดหน้าติดต่อ">✕</button></div>
+    <p>สอบถามรถหรือค่างวดกับเซลส์ผ่าน LINE</p>
+    <textarea id="lineContactText" maxlength="500" aria-label="ข้อความถึงร้าน" placeholder="พิมพ์ข้อความที่ต้องการสอบถาม"></textarea>
+    <button class="line-contact-send" type="submit">เปิด LINE พร้อมข้อความ</button>
+    <button class="line-contact-direct" type="button" id="lineContactDirect">ทัก LINE ร้านโดยตรง</button>
+    <p>ตรวจสอบข้อความและกดส่งใน LINE อีกครั้ง</p>
+  </form>
+  <button class="line-contact-trigger" id="lineContactTrigger" type="button" aria-controls="lineContactPanel" aria-expanded="false">💬 แชทกับเรา</button>
+</aside>
 <div class="drawer-ov" id="drawerOv"></div>
 <aside class="drawer" id="drawer" aria-label="เมนูยี่ห้อและรุ่น">
   <div class="drawer-hd"><span>🗂️ เลือกยี่ห้อ / รุ่น</span><button id="drawerX" aria-label="ปิดเมนู">✕</button></div>
@@ -2058,6 +2093,21 @@ window.addEventListener('resize', () => {
 window.addEventListener('load', () => setTimeout(updateToolsAutoCollapse, 180));
 setTimeout(updateToolsAutoCollapse, 350);
 
+const contactPanel = $('#lineContactPanel');
+const contactTrigger = $('#lineContactTrigger');
+function toggleLineContact(open) {
+  contactPanel.hidden = !open;
+  contactTrigger.setAttribute('aria-expanded', String(open));
+}
+contactTrigger.addEventListener('click', () => toggleLineContact(contactPanel.hidden));
+$('#lineContactClose').addEventListener('click', () => { toggleLineContact(false); contactTrigger.focus(); });
+$('#lineContactDirect').addEventListener('click', () => { window.location.href = CONFIG.LINE_URL; });
+contactPanel.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const msg = $('#lineContactText').value.trim(), id = lineOaId();
+  window.location.href = msg && id.startsWith('@') ? 'https://line.me/R/oaMessage/' + id + '/?' + encodeURIComponent(msg) : CONFIG.LINE_URL;
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !contactPanel.hidden) { toggleLineContact(false); contactTrigger.focus(); } });
 $('#menuBtn').addEventListener('click', openDrawer);
 $('#drawerX').addEventListener('click', closeDrawer);
 $('#drawerOv').addEventListener('click', closeDrawer);
